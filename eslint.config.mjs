@@ -132,6 +132,9 @@ export default defineConfig([
       "coverage/**",
       "node_modules/**",
       "docs/**",
+      ".nx/**",
+      // Each workspace package under tools/ lints itself with its own config.
+      "tools/**",
       "*.config.js",
       "*.config.mjs",
       "*.config.ts",

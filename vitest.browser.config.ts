@@ -1,7 +1,7 @@
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 
-import { TEST_TIMEOUT_MS } from "../../vitest.shared";
+import { TEST_TIMEOUT_MS } from "./vitest.shared";
 
 export default defineConfig({
   optimizeDeps: {
