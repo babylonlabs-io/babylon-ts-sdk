@@ -42,7 +42,7 @@ describe("dependency-clean package subpath boundaries", () => {
     };
 
     expect(packageJson.peerDependencies).toEqual({
-      "@babylonlabs-io/babylon-tbv-rust-wasm": "workspace:*",
+      "@babylonlabs-io/babylon-tbv-rust-wasm": "2.1.1",
       "@bitcoin-js/tiny-secp256k1-asmjs": "2.2.5",
       "bitcoinjs-lib": "6.1.10",
       viem: "^2.38.2",

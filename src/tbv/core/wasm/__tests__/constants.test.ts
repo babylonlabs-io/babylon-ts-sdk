@@ -1,29 +1,20 @@
-import { resolve } from "node:path";
+import * as engine from "@babylonlabs-io/babylon-tbv-rust-wasm";
 import { describe, expect, it } from "vitest";
 
 import { TAP_INTERNAL_KEY, tapInternalPubkey } from "../constants";
 
-// Differential source of truth: the engine's own constants, loaded from its
-// TypeScript source rather than its package specifier. The specifier resolves
-// to the engine's built `dist/`, so a stale build would pin this copy to bytes
-// the engine no longer ships.
-const ENGINE_CONSTANTS_SOURCE = resolve(
-  __dirname,
-  "../../../../../../babylon-tbv-rust-wasm/src/constants.ts",
-);
-
-const engineConstants = (await import(
-  /* @vite-ignore */ ENGINE_CONSTANTS_SOURCE
-)) as { TAP_INTERNAL_KEY: string; tapInternalPubkey: Uint8Array };
+// Differential source of truth: the engine's own constants, from the published
+// engine package this SDK pins as its peer. That is the code consumers install
+// next to the SDK.
 
 describe("WASM-free protocol constants", () => {
-  it("keeps the local BIP-341 internal key hex identical to the engine source's", () => {
-    expect(TAP_INTERNAL_KEY).toBe(engineConstants.TAP_INTERNAL_KEY);
+  it("keeps the local BIP-341 internal key hex identical to the engine's", () => {
+    expect(TAP_INTERNAL_KEY).toBe(engine.TAP_INTERNAL_KEY);
   });
 
-  it("keeps the decoded internal key bytes identical to the engine source's", () => {
+  it("keeps the decoded internal key bytes identical to the engine's", () => {
     expect(Array.from(tapInternalPubkey)).toEqual(
-      Array.from(engineConstants.tapInternalPubkey),
+      Array.from(engine.tapInternalPubkey),
     );
   });
 

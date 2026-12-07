@@ -13,10 +13,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const wasmManifestPath = resolve(
-  packageRoot,
-  "../babylon-tbv-rust-wasm/package.json",
-);
+const sourceManifestPath = resolve(packageRoot, "package.json");
 const pnpm = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
 const tempRoot = mkdtempSync(join(tmpdir(), "ts-sdk-packed-consumer-"));
 const consumerRoot = join(tempRoot, "consumer");
@@ -88,9 +85,10 @@ try {
   const manifest = JSON.parse(
     readFileSync(join(installedRoot, "package.json"), "utf8"),
   );
+  // The engine version this repository installs and tests against.
   const expectedWasmVersion = JSON.parse(
-    readFileSync(wasmManifestPath, "utf8"),
-  ).version;
+    readFileSync(sourceManifestPath, "utf8"),
+  ).devDependencies["@babylonlabs-io/babylon-tbv-rust-wasm"];
   const ethExport = manifest.exports?.["./tbv/core/clients/eth"];
   const expectedEthExport = {
     types: "./dist/tbv/core/clients/eth/index.d.ts",
