@@ -1,0 +1,20 @@
+{
+  "name": "@internal/eslint-config",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./base": "./base.js",
+    "./typescript": "./typescript.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.32.0",
+    "@typescript-eslint/eslint-plugin": "8.44.1",
+    "eslint": "9.32.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-package-json": "0.47.0",
+    "globals": "16.3.0",
+    "jsonc-eslint-parser": "2.4.0",
+    "typescript": "5.9.2"
+  }
+}

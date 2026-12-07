@@ -1,0 +1,62 @@
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# compiled output
+dist/
+tmp
+out-tsc
+
+# dependencies
+node_modules
+
+# lockfiles (pnpm only)
+package-lock.json
+yarn.lock
+
+# Coverage reports
+coverage/
+coverage-final.json
+*.lcov
+
+# IDEs and editors
+.idea/
+.vscode/
+.cursor
+.roo
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# misc
+/.sass-cache
+/connect.lock
+/libpeerconnection.log
+npm-debug.log
+yarn-error.log
+testem.log
+/typings
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# TypeScript cache
+*.tsbuildinfo
+
+# nx
+.nx/cache
+.nx/workspace-data
+.nx/polygraph
+
+.claude/*
+!.claude/skills
+!.claude/agents
+
+# /pre-review: the PR description it maintains and its per-branch state.
+# Local only, never committed.
+/PR.md
+/.pre-review/
+
+/todo

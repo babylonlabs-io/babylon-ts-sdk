@@ -1,0 +1,8 @@
+packages:
+  - tools/*
+
+onlyBuiltDependencies:
+  - '@swc/core'
+  - esbuild
+  - nx
+  - unrs-resolver
